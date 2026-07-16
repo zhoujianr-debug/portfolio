@@ -357,6 +357,24 @@ export const thoughts: Thought[] = [
   },
 ];
 
+export interface Profile {
+  name: string;
+  title: string;
+  avatar: string;
+  bio: string;
+  shortBio: string;
+  email: string;
+}
+
+export const profile: Profile = {
+  name: "产品经理",
+  title: "产品经理 · 出海业务专家",
+  avatar: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20asian%20male%20product%20manager%20portrait%20headshot%20minimal%20clean%20background&image_size=square",
+  bio: "从市场调研到产品上线，从数据分析到迭代优化。专注出海业务，致力于为跨境电商卖家提供一站式解决方案。",
+  shortBio: "打造有价值的产品体验",
+  email: "hello@example.com",
+};
+
 export const skillTags = ["产品经理", "出海业务", "数据分析", "用户研究", "项目管理", "跨境电商"];
 
 // 向后兼容导出

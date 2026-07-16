@@ -8,6 +8,7 @@ import TextArea from "@/components/admin/TextArea";
 import Select from "@/components/admin/Select";
 import Button from "@/components/admin/Button";
 import ListEditor from "@/components/admin/ListEditor";
+import ImageUploader from "@/components/admin/ImageUploader";
 import { Project } from "@/data/mockData";
 
 type AdminTab = "profile" | { type: "project"; id: string } | "competitive" | "thoughts";
@@ -96,8 +97,98 @@ export default function Admin() {
   const renderProfileTab = () => (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-text-primary">个人资料</h2>
+      
       <div className="grid md:grid-cols-2 gap-6">
-        <FormField label="职业标签" description="用逗号分隔">
+        <div className="md:col-span-1">
+          <ImageUploader
+            label="头像"
+            description="上传个人头像，支持拖拽上传"
+            value={data.profile.avatar}
+            onChange={(url) => {
+              updateData((prev) => ({
+                ...prev,
+                profile: { ...prev.profile, avatar: url },
+              }));
+              showSaved();
+            }}
+          />
+        </div>
+        
+        <div className="md:col-span-1 space-y-6">
+          <FormField label="姓名">
+            <Input
+              value={data.profile.name}
+              onChange={(e) => {
+                updateData((prev) => ({
+                  ...prev,
+                  profile: { ...prev.profile, name: e.target.value },
+                }));
+                showSaved();
+              }}
+              placeholder="输入你的姓名"
+            />
+          </FormField>
+          
+          <FormField label="职位/头衔">
+            <Input
+              value={data.profile.title}
+              onChange={(e) => {
+                updateData((prev) => ({
+                  ...prev,
+                  profile: { ...prev.profile, title: e.target.value },
+                }));
+                showSaved();
+              }}
+              placeholder="如：产品经理 · 出海业务专家"
+            />
+          </FormField>
+          
+          <FormField label="邮箱">
+            <Input
+              type="email"
+              value={data.profile.email}
+              onChange={(e) => {
+                updateData((prev) => ({
+                  ...prev,
+                  profile: { ...prev.profile, email: e.target.value },
+                }));
+                showSaved();
+              }}
+              placeholder="your@email.com"
+            />
+          </FormField>
+        </div>
+        
+        <FormField label="首页标题" className="md:col-span-2">
+          <Input
+            value={data.profile.shortBio}
+            onChange={(e) => {
+              updateData((prev) => ({
+                ...prev,
+                profile: { ...prev.profile, shortBio: e.target.value },
+              }));
+              showSaved();
+            }}
+            placeholder="如：打造有价值的产品体验"
+          />
+        </FormField>
+        
+        <FormField label="个人简介" className="md:col-span-2">
+          <TextArea
+            value={data.profile.bio}
+            onChange={(e) => {
+              updateData((prev) => ({
+                ...prev,
+                profile: { ...prev.profile, bio: e.target.value },
+              }));
+              showSaved();
+            }}
+            rows={4}
+            placeholder="输入个人简介，会显示在首页"
+          />
+        </FormField>
+        
+        <FormField label="职业标签" description="用逗号分隔" className="md:col-span-2">
           <Input
             value={data.skillTags.join(", ")}
             onChange={(e) => {

@@ -4,9 +4,11 @@ import {
   competitiveReports,
   thoughts,
   skillTags,
+  profile,
   Project,
   CompetitiveReport,
   Thought,
+  Profile,
 } from "@/data/mockData";
 
 export interface PortfolioData {
@@ -14,6 +16,7 @@ export interface PortfolioData {
   competitiveReports: CompetitiveReport[];
   thoughts: Thought[];
   skillTags: string[];
+  profile: Profile;
 }
 
 const defaultData: PortfolioData = {
@@ -21,6 +24,7 @@ const defaultData: PortfolioData = {
   competitiveReports,
   thoughts,
   skillTags,
+  profile,
 };
 
 interface AppContextType {
@@ -166,6 +170,8 @@ export const projects: Project[] = ${JSON.stringify(data.projects, null, 2)};
 export const competitiveReports: CompetitiveReport[] = ${JSON.stringify(data.competitiveReports, null, 2)};
 
 export const thoughts: Thought[] = ${JSON.stringify(data.thoughts, null, 2)};
+
+export const profile: Profile = ${JSON.stringify(data.profile, null, 2)};
 
 export const skillTags = [${skillTagsStr}];
 

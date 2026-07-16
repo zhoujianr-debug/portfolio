@@ -36,36 +36,47 @@ export default function Home() {
 
         <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 py-32">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-light border border-border mb-8 animate-fade-in">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm text-text-secondary">产品经理 · 出海业务专家</span>
-            </div>
+            <div className="flex flex-col items-center gap-6">
+              {data.profile.avatar && (
+                <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-primary/30 shadow-lg shadow-primary/20 animate-fade-in">
+                  <img
+                    src={data.profile.avatar}
+                    alt={data.profile.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+              
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-light border border-border mb-4 animate-fade-in">
+                <Sparkles className="w-4 h-4 text-primary" />
+                <span className="text-sm text-text-secondary">{data.profile.title}</span>
+              </div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-slide-up" style={{ animationDelay: '100ms' }}>
-              <span className="text-text-primary">打造</span>
-              <br />
-              <span className="gradient-text">有价值的产品体验</span>
-            </h1>
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-slide-up" style={{ animationDelay: '100ms' }}>
+                <span className="text-text-primary">{data.profile.name}</span>
+                <br />
+                <span className="gradient-text">{data.profile.shortBio}</span>
+              </h1>
 
-            <p className="text-xl text-text-secondary max-w-2xl mx-auto mb-10 animate-slide-up" style={{ animationDelay: '200ms' }}>
-              从市场调研到产品上线，从数据分析到迭代优化。
-              专注出海业务，致力于为跨境电商卖家提供一站式解决方案。
-            </p>
+              <p className="text-xl text-text-secondary max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: '200ms' }}>
+                {data.profile.bio}
+              </p>
 
-            <div className="flex flex-wrap justify-center gap-4 mb-16 animate-slide-up" style={{ animationDelay: '300ms' }}>
-              <Link to="/project" className="btn-primary">
-                查看项目作品
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-              <Link to="/thoughts" className="btn-secondary">
-                阅读个人思考
-              </Link>
-            </div>
+              <div className="flex flex-wrap justify-center gap-4 animate-slide-up" style={{ animationDelay: '300ms' }}>
+                <Link to="/project" className="btn-primary">
+                  查看项目作品
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+                <Link to="/thoughts" className="btn-secondary">
+                  阅读个人思考
+                </Link>
+              </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: '400ms' }}>
-              {data.skillTags.map((tag) => (
-                <div key={tag} className="badge">{tag}</div>
-              ))}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: '400ms' }}>
+                {data.skillTags.map((tag) => (
+                  <div key={tag} className="badge">{tag}</div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -298,7 +309,7 @@ export default function Home() {
                 探索完整作品
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <a href="mailto:hello@example.com" className="btn-outline">
+              <a href={`mailto:${data.profile.email}`} className="btn-outline">
                 联系我
               </a>
             </div>
