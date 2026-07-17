@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, BarChart3, ShieldCheck, AlertTriangle, TrendingUp } from "lucide-react";
 import { useAppData } from "@/contexts/AppContext";
+import AttachmentList from "@/components/AttachmentList";
 
 export default function Detail() {
   const { id } = useParams();
@@ -112,6 +113,12 @@ export default function Detail() {
             我们的差异化策略应该聚焦于中小卖家的需求，提供更简洁易用的产品体验和更具竞争力的价格。
           </p>
         </div>
+
+        {report.attachments && report.attachments.length > 0 && (
+          <div className="mt-8">
+            <AttachmentList attachments={report.attachments} />
+          </div>
+        )}
       </div>
     </div>
   );

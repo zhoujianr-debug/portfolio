@@ -9,6 +9,7 @@ import Select from "@/components/admin/Select";
 import Button from "@/components/admin/Button";
 import ListEditor from "@/components/admin/ListEditor";
 import ImageUploader from "@/components/admin/ImageUploader";
+import FileUploader from "@/components/admin/FileUploader";
 import { Project } from "@/data/mockData";
 
 type AdminTab = "profile" | { type: "project"; id: string } | "competitive" | "thoughts";
@@ -297,12 +298,13 @@ export default function Admin() {
           title="调研文档"
           items={project.researchDocs}
           onChange={(items) => updateProject(project.id, (p) => ({ ...p, researchDocs: items }))}
-          createEmptyItem={() => ({
+            createEmptyItem={() => ({
             id: Date.now().toString(),
             title: "新调研文档",
             type: "市场分析",
             content: "",
             createdAt: new Date().toISOString().split("T")[0],
+            attachments: [],
           })}
           getItemTitle={(item) => item.title}
           renderForm={(item, _, onUpdate) => (
@@ -321,6 +323,7 @@ export default function Admin() {
               <FormField label="内容">
                 <TextArea value={item.content} onChange={(e) => onUpdate({ ...item, content: e.target.value })} rows={6} placeholder="输入调研文档内容..." />
               </FormField>
+              <FileUploader attachments={item.attachments || []} onChange={(attachments) => onUpdate({ ...item, attachments })} />
             </div>
           )}
         />
@@ -458,6 +461,7 @@ export default function Admin() {
           createdAt: new Date().toISOString().split("T")[0],
           summary: "",
           competitors: [{ id: "1", name: "", strength: "", weakness: "", marketShare: "" }],
+          attachments: [],
         })}
         getItemTitle={(item) => item.title}
         renderForm={(item, _, onUpdate) => (
@@ -507,6 +511,9 @@ export default function Admin() {
                 </Button>
               </div>
             </div>
+            <div className="pt-4 border-t border-border">
+              <FileUploader attachments={item.attachments || []} onChange={(attachments) => onUpdate({ ...item, attachments })} />
+            </div>
           </div>
         )}
       />
@@ -529,6 +536,7 @@ export default function Admin() {
           content: "",
           tags: [],
           createdAt: new Date().toISOString().split("T")[0],
+          attachments: [],
         })}
         getItemTitle={(item) => item.title}
         renderForm={(item, _, onUpdate) => (
@@ -547,6 +555,7 @@ export default function Admin() {
             <FormField label="文章内容">
               <TextArea value={item.content} onChange={(e) => onUpdate({ ...item, content: e.target.value })} rows={8} placeholder="输入文章内容..." />
             </FormField>
+            <FileUploader attachments={item.attachments || []} onChange={(attachments) => onUpdate({ ...item, attachments })} />
           </div>
         )}
       />

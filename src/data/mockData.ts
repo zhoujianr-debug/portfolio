@@ -1,9 +1,19 @@
+export interface Attachment {
+  id: string;
+  name: string;
+  type: string;
+  size: number;
+  url: string;
+  createdAt: string;
+}
+
 export interface ResearchDoc {
   id: string;
   title: string;
   type: string;
   content: string;
   createdAt: string;
+  attachments: Attachment[];
 }
 
 export interface Prototype {
@@ -55,6 +65,7 @@ export interface CompetitiveReport {
   createdAt: string;
   summary: string;
   competitors: Competitor[];
+  attachments: Attachment[];
 }
 
 export interface Competitor {
@@ -71,6 +82,7 @@ export interface Thought {
   content: string;
   tags: string[];
   createdAt: string;
+  attachments: Attachment[];
 }
 
 export const projects: Project[] = [
@@ -92,6 +104,7 @@ export const projects: Project[] = [
         type: "市场分析",
         content: "通过对全球跨境电商市场的深入调研，我们发现东南亚和拉美市场增长迅速，年增长率超过30%。目标用户主要是中小卖家，他们面临选品难、广告贵、物流慢等痛点。",
         createdAt: "2023-06-15",
+        attachments: [],
       },
       {
         id: "2",
@@ -99,6 +112,7 @@ export const projects: Project[] = [
         type: "用户研究",
         content: "我们访谈了20位跨境电商卖家，发现他们最核心的需求是：1）快速找到爆款产品；2）降低广告投放成本；3）优化物流配送时效。超过80%的卖家表示愿意为有效的解决方案付费。",
         createdAt: "2023-07-01",
+        attachments: [],
       },
       {
         id: "3",
@@ -106,6 +120,7 @@ export const projects: Project[] = [
         type: "产品规划",
         content: "基于市场调研和用户访谈，我们确定了产品的核心功能模块：选品分析、广告优化、物流追踪、数据报表。MVP版本将优先实现选品分析和广告优化功能。",
         createdAt: "2023-07-15",
+        attachments: [],
       },
       {
         id: "4",
@@ -113,6 +128,7 @@ export const projects: Project[] = [
         type: "竞争研究",
         content: "主要竞品包括Jungle Scout、Helium 10、Sellics等。我们的差异化优势在于更精准的选品算法和更低的价格策略。",
         createdAt: "2023-08-01",
+        attachments: [],
       },
     ],
     prototypes: [
@@ -256,6 +272,7 @@ export const competitiveReports: CompetitiveReport[] = [
         marketShare: "15%",
       },
     ],
+    attachments: [],
   },
   {
     id: "2",
@@ -286,6 +303,7 @@ export const competitiveReports: CompetitiveReport[] = [
         marketShare: "20%",
       },
     ],
+    attachments: [],
   },
   {
     id: "3",
@@ -316,6 +334,7 @@ export const competitiveReports: CompetitiveReport[] = [
         marketShare: "18%",
       },
     ],
+    attachments: [],
   },
 ];
 
@@ -326,6 +345,7 @@ export const thoughts: Thought[] = [
     content: "产品经理的核心竞争力不在于会画原型，而在于深度思考和解决问题的能力。真正优秀的产品经理能够洞察用户需求的本质，找到问题的根源，并提出有效的解决方案。",
     tags: ["产品思维", "职业发展"],
     createdAt: "2024-06-01",
+    attachments: [],
   },
   {
     id: "2",
@@ -333,6 +353,7 @@ export const thoughts: Thought[] = [
     content: "在产品迭代过程中，数据是我们最可靠的伙伴。通过数据分析，我们可以客观地评估功能效果，发现用户行为模式，从而做出更明智的产品决策。但也要注意数据不能替代用户洞察。",
     tags: ["数据分析", "产品决策"],
     createdAt: "2024-05-15",
+    attachments: [],
   },
   {
     id: "3",
@@ -340,6 +361,7 @@ export const thoughts: Thought[] = [
     content: "敏捷开发不仅仅是一种方法论，更是一种团队协作的文化。通过每日站会、迭代回顾等活动，团队能够快速响应变化，持续改进工作流程。关键在于保持开放的沟通和持续学习的心态。",
     tags: ["敏捷开发", "团队协作"],
     createdAt: "2024-04-20",
+    attachments: [],
   },
   {
     id: "4",
@@ -347,6 +369,7 @@ export const thoughts: Thought[] = [
     content: "做出海产品，本地化是关键。这不仅仅是语言翻译，更包括文化适配、支付方式、合规要求等多个方面。只有真正理解目标市场的用户，才能做出成功的出海产品。",
     tags: ["出海", "本地化"],
     createdAt: "2024-03-10",
+    attachments: [],
   },
   {
     id: "5",
@@ -354,6 +377,7 @@ export const thoughts: Thought[] = [
     content: "从0到1打造一个产品是一段充满挑战和收获的旅程。在这个过程中，我学会了如何从用户需求出发，如何平衡功能和资源，如何应对不确定性。每一次失败都是一次学习的机会。",
     tags: ["产品成长", "创业"],
     createdAt: "2024-02-05",
+    attachments: [],
   },
 ];
 

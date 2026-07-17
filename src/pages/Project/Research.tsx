@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { FileSearch, ChevronDown, ChevronUp, Calendar, Tag, ArrowLeft } from "lucide-react";
 import { useAppData } from "@/contexts/AppContext";
+import AttachmentList from "@/components/AttachmentList";
 
 export default function Research() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -77,10 +78,13 @@ export default function Research() {
               </button>
               
               {expandedId === doc.id && (
-                <div className="px-6 pb-6 pl-24">
+                <div className="px-6 pb-6 pl-24 space-y-4">
                   <div className="bg-surface-light rounded-xl p-5 border border-border">
                     <p className="text-text-secondary leading-relaxed whitespace-pre-wrap">{doc.content}</p>
                   </div>
+                  {doc.attachments && doc.attachments.length > 0 && (
+                    <AttachmentList attachments={doc.attachments} />
+                  )}
                 </div>
               )}
             </div>

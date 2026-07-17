@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Lightbulb, Calendar } from "lucide-react";
 import { useAppData } from "@/contexts/AppContext";
+import AttachmentList from "@/components/AttachmentList";
 
 export default function Detail() {
   const { id } = useParams();
@@ -64,6 +65,11 @@ export default function Detail() {
               {thought.content}
             </p>
           </div>
+          {thought.attachments && thought.attachments.length > 0 && (
+            <div className="mt-6 pt-6 border-t border-border">
+              <AttachmentList attachments={thought.attachments} />
+            </div>
+          )}
         </article>
 
         <div className="mt-8 flex items-center justify-between text-text-muted text-sm">
