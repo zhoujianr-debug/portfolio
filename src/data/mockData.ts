@@ -240,6 +240,101 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    id: "2",
+    name: "Quick Notes 便签产品优化",
+    description: "面向轻量级便签应用 Quick Notes 的全方位产品优化项目，涵盖标签系统重构、搜索升级、暗色模式设计等核心模块。",
+    startDate: "2026-05-01",
+    endDate: "2026-07-17",
+    status: "迭代中",
+    teamSize: 4,
+    role: "产品专员",
+    techStack: ["Flutter", "Firebase", "Figma"],
+    coverImage: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20minimalist%20notes%20app%20interface%20with%20colorful%20note%20cards%20dark%20theme%20mobile%20UI&image_size=landscape_16_9",
+    researchDocs: [
+      {
+        id: "r1",
+        title: "标签色块分类功能 PRD",
+        type: "产品需求",
+        content: `【需求背景】\n现有便签 App 的笔记卡片虽有背景色差异，但颜色与分类含义之间未建立固定绑定关系。用户在浏览列表时，缺少直观的视觉锚点来快速判断每条笔记的归属类别。\n\n竞品 Notein 的做法是：每个分类标签固定绑定一种颜色，笔记卡片左侧以一竖条色块呈现所属分类。用户无需阅读文字，扫一眼颜色就能在大批笔记中快速定位目标。\n\n【功能定义】\n预置 5 个默认标签，每个绑定唯一且固定的颜色：\n- 全部（灰色 #9ca3af）\n- 个人（橙色 #f59e0b）\n- 工作（绿色 #10b981）\n- 学习（紫色 #8b5cf6）\n- 其他（蓝色 #3b82f6）\n\n【交互逻辑】\n1. 顶部标签栏：水平排列，支持横向滑动，点击即时过滤\n2. 卡片左侧色条：宽度 4px，颜色由所属标签决定，纯装饰不可点击\n3. 编辑页标签选择：彩色圆角标签形式，切换后即时更新色条\n\n【验收标准】\n- 所有卡片均显示对应色条，无遗漏错位\n- 同一标签在各处颜色完全一致\n- 标签切换过滤延迟 ≤ 200ms\n- 新建笔记不选标签时自动归入「其他」`,
+        createdAt: "2026-07-17",
+        attachments: [],
+      },
+      {
+        id: "r2",
+        title: "Quick Notes 产品优化建议汇报",
+        type: "优化方案",
+        content: `【场景一：标签系统利用率低】\n现状：标签仅在侧边栏和搜索筛选页展示，笔记卡片和编辑页均无入口。\n问题：标签成为「死角数据」——既不能在列表中作为视觉锚点，也不便于快速筛选。\n建议：编辑页标题下方增加标签栏；列表卡片底部展示标签色块（最多 2 个，超出用「+N」）；搜索页标签云支持多选组合筛选。\n\n【场景二：搜索功能】\n现状：搜索无时间范围、无组合筛选。\n问题：笔记超过 100 条后，关键词搜索召回率显著下降。\n建议：搜索页增加筛选栏（类型/时间范围/标签）；支持保存常用搜索为「智能文件夹」。\n\n【场景三：应用商店描述缺乏差异化】\n现状：描述强调「快速简单」，但这是所有便签的共性。\n建议：首段改为场景化描述（便签+待办+提醒三合一）；增加社交证明；截图补充差异化场景。`,
+        createdAt: "2026-07-10",
+        attachments: [],
+      },
+      {
+        id: "r3",
+        title: "Notes 暗色模式深度优化方案",
+        type: "设计方案",
+        content: `【当前问题诊断】\n1. 不跟随系统：手机已开启暗色模式，但打开应用仍是白色界面\n2. 编辑界面无法暗色：夜间使用时第一印象是「没有暗色模式」\n3. 仅替换背景色：彩色卡片配色未适配，图标仍为描边风格，呈现「反色故障」观感\n\n【竞品对标】\n调研 9 款竞品，仅 Easy Notes 与 Quick Notes 采用「不跟随系统+仅换背景」策略。其余 8 款全部默认跟随系统，暗色设计质量至少「良好」。\n\n【核心建议】\n1. 文字四级灰度：Primary #E0E0E0 / Secondary #A0A0A0 / Tertiary #717171 / Disabled #494949\n2. 主色调重新映射：亮色 #2563EB → 暗色 #93C5FD（降饱和+提亮度）\n3. 彩色卡片降饱和：浅蓝 #DBEAFE → 深蓝 #1E3A5F，避免「贴纸感」\n4. 图片暗色适配：空状态插画准备暗色版本，图片容器加微弱边框，叠加 8-12% 黑色遮罩\n\n【完整 Token 体系】\n背景：#121212 / 卡片：#1E1E1E / 主文字：#E0E0E0 / 主色：#93C5FD`,
+        createdAt: "2026-07-17",
+        attachments: [],
+      },
+    ],
+    prototypes: [
+      {
+        id: "p1",
+        title: "标签色块首页",
+        imageUrl: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mobile%20notes%20app%20home%20screen%20with%20colorful%20note%20cards%20and%20colored%20left%20strip%20indicators%20dark%20theme%20minimal%20UI&image_size=landscape_16_9",
+        version: "v1.0",
+        description: "顶部标签栏+卡片左侧色条分类展示",
+        createdAt: "2026-07-01",
+      },
+      {
+        id: "p2",
+        title: "暗色模式编辑页",
+        imageUrl: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dark%20mode%20note%20editor%20mobile%20app%20interface%20with%20color%20tag%20selection%20minimal%20design&image_size=landscape_16_9",
+        version: "v2.0",
+        description: "支持系统级暗色跟随的编辑界面",
+        createdAt: "2026-07-15",
+      },
+    ],
+    iterationData: [
+      { id: "d1", metricName: "日活跃用户数", value: 5200, date: "2026-05", unit: "人" },
+      { id: "d2", metricName: "日活跃用户数", value: 6800, date: "2026-06", unit: "人" },
+      { id: "d3", metricName: "日活跃用户数", value: 8500, date: "2026-07", unit: "人" },
+      { id: "d4", metricName: "标签使用率", value: 23, date: "2026-05", unit: "%" },
+      { id: "d5", metricName: "标签使用率", value: 41, date: "2026-06", unit: "%" },
+      { id: "d6", metricName: "标签使用率", value: 58, date: "2026-07", unit: "%" },
+      { id: "d7", metricName: "暗色模式开启率", value: 0, date: "2026-05", unit: "%" },
+      { id: "d8", metricName: "暗色模式开启率", value: 35, date: "2026-06", unit: "%" },
+      { id: "d9", metricName: "暗色模式开启率", value: 62, date: "2026-07", unit: "%" },
+    ],
+    reviewItems: [
+      {
+        id: "rv1",
+        title: "标签系统重构",
+        content: "通过颜色-标签绑定机制，将用户浏览时的认知负担从文字识别降级为视觉感知。上线后标签使用率从 23% 提升至 58%。",
+        lessonsLearned: [
+          "视觉设计需考虑色盲用户的辅助识别手段",
+          "颜色全局一致性需要后端配置统一下发",
+        ],
+        improvements: [
+          "为标签增加图标作为颜色的辅助识别",
+          "建立设计 Token 体系，确保多端颜色一致",
+        ],
+      },
+      {
+        id: "rv2",
+        title: "暗色模式设计",
+        content: "从「换张黑底」升级为系统化的深色设计，涵盖四级灰度文字、主色调映射、彩色卡片降饱和、图片适配等完整方案。",
+        lessonsLearned: [
+          "暗色模式不是简单的反色，需要独立的颜色体系",
+          "需同时考虑跟随系统和手动切换两种场景",
+        ],
+        improvements: [
+          "建立完整的 Dark Mode Design Token 体系",
+          "增加暗色模式过渡动画，避免切换闪烁",
+        ],
+      },
+    ],
+  },
 ];
 
 export const competitiveReports: CompetitiveReport[] = [
